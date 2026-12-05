@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     bash ca-certificates curl git openssh-client \
     python3 python3-pip python3-venv \
     build-essential ripgrep jq tini acl \
-    chromium fonts-liberation \
+    chromium fonts-liberation vim-tiny \
     && rm -rf /var/lib/apt/lists/*
 
 # Managed Python 3.12 runtime.
