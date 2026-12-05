@@ -19,8 +19,13 @@ RUN uv python install 3.12 \
     && chmod -R a+rX /opt/uv \
     && rm -rf /root/.cache/uv
 
-# Commercial coding agent.
+# Coding agents.
 RUN npm install -g @openai/codex
+
+ARG OPENCODE_VERSION=2.4.5
+RUN test -n "$OPENCODE_VERSION" \
+    && npm install -g "@opencode/cli@${OPENCODE_VERSION}" \
+    && opencode --version
 
 # Browser testing.
 ENV CHROMIUM_PATH=/usr/bin/chromium \
